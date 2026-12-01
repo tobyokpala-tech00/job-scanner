@@ -1,0 +1,13 @@
+{
+  "_note": "EXAMPLE profile for a fictional candidate. The agent grades roles against this (runbook Phase 4.2). The code never reads it; it is judgment input for the LLM.",
+  "source": "fictional",
+  "read_on": "2026-01-01",
+  "pm_titled_years_approx": 3,
+  "total_experience_years_approx": 8,
+  "education": ["BA Economics", "MBA"],
+  "domains_strong": ["payments", "billing", "growth and activation", "SMB / B2B", "LLM features"],
+  "domains_absent": ["crypto / blockchain", "security clearance", "CS degree required"],
+  "tools": ["SQL", "Amplitude", "Figma"],
+  "location_signal": "California > US-Remote > NYC > other US",
+  "grading_caution": "Hard requirements in an absent domain are knockouts; preferred lines are not."
+}

@@ -1,0 +1,10 @@
+{
+  "_note": "EXAMPLE. Companies that could not be scanned, with the dated reason, so Coverage never silently skips them.",
+  "entries": [
+    {
+      "company": "Example Corp",
+      "status": "not scannable",
+      "reason": "bot check on every request (2026-01-01); retry after a site redesign"
+    }
+  ]
+}

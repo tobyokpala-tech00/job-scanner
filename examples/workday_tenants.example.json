@@ -1,0 +1,6 @@
+{
+  "_note": "EXAMPLE config. Workday career sites expose a public JSON search (CxS). sub/dc/site come from the careers URL https://<sub>.<dc>.myworkdayjobs.com/<site>. The entry below is fictional.",
+  "tenants": [
+    {"co": "Example Bank", "sub": "examplebank", "dc": "wd1", "site": "ExampleCareers", "_example": true}
+  ]
+}

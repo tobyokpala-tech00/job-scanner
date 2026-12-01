@@ -1,0 +1,18 @@
+{
+  "_note": "EXAMPLE config. Copy to <config_dir>/scanner_companies.json and replace with your own list. Each entry is a company's public careers board on an ATS (greenhouse, ashby, lever, smartrecruiters). The slugs below are illustrative public boards; check each one before relying on it.",
+  "_settings": {
+    "fit_threshold": 5.0,
+    "comp_floor": 140000,
+    "comp_preferred": 200000,
+    "exclude_companies": ["Example Current Employer"],
+    "location_order": ["CA", "Remote", "NYC", "US-Other"],
+    "direct_companies": []
+  },
+  "fintech_payments": [
+    {"co": "Stripe", "feed": "greenhouse", "slug": "stripe", "_example": true},
+    {"co": "Ramp", "feed": "ashby", "slug": "ramp", "_example": true}
+  ],
+  "marketplace_consumer": [
+    {"co": "Example Marketplace Co", "feed": "lever", "slug": "example-marketplace", "_example": true}
+  ]
+}

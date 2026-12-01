@@ -1,0 +1,9 @@
+{
+  "_note": "EXAMPLE. Manual pay corrections keyed by apply URL; they beat both the posted range and any estimate.",
+  "overrides": {
+    "https://job-boards.greenhouse.io/example/jobs/123": {
+      "max": 190000,
+      "label": "$150K-190K (confirmed on live posting)"
+    }
+  }
+}
