@@ -1,0 +1,9 @@
+[
+ {
+  "id": "F1",
+  "kind": "years",
+  "input": "Requirements: Product management experience of 6+ years.",
+  "expected": 6,
+  "note": "found 2026-11-30 while testing: a number after \"experience of\" was missed"
+ }
+]
