@@ -26,7 +26,7 @@ Each entry: the bug, how it was found, the fix, and the test that guards it. Mos
 | "5 vs 6 years": smallest number won when several were stated | Reader feedback | Largest required statement governs (ADR 002) | `selftest.py` years cases |
 | Step B pay like "$185K", "up to 210k", "150.5K-200K" crashed or misread; "401(k)" read as pay | Crash on a full read | `lib.parse_range()` | `selftest.py` range cases |
 | Coverage said "ok" for boards that returned 0 jobs | Dead feeds unnoticed for weeks | Honest status: failed / empty / partial / ok (no matching roles); 0 two runs in a row is "failed" | `test_pipeline.py` coverage checks |
-| "Product management experience of 6+ years" read as unstated | Self-repair loop: Step B disagreed with the parser | **F1**, first human-approved fix (2026-11-30): number after "experience of" is read | `learned_fixtures.json` F1; `test_selfrepair.py` |
+| "Product management experience of 6+ years" read as unstated | Found while testing the self-repair loop with hard real-world phrasings | **F1**, first human-approved fix (2026-11-30): number after "experience of" is read | `learned_fixtures.json` F1; `test_selfrepair.py` |
 
 ## Sources retired
 
