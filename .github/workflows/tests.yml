@@ -1,0 +1,3 @@
+name: tests
+on: [push, pull_request]
+jobs: {test: {runs-on: ubuntu-latest, steps: [{uses: actions/checkout@v4}, {uses: actions/setup-python@v5, with: {python-version: '3.11'}}, {run: pip install openpyxl}, {run: python3 scanner/selftest.py}, {run: python3 scanner/test_pipeline.py}, {run: python3 scanner/test_selfrepair.py}]}}
