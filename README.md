@@ -18,11 +18,11 @@ A pure-code scraper handles (1) and fails (3). A pure-LLM agent handles (3) but 
 
 ## What it does
 
-Every Tuesday and Friday an agent (Claude) runs the [runbook](docs/agent-runbook.md), in about 30-50 minutes:
+Every Tuesday and Friday an agent (Claude) runs the [runbook](docs/agent-runbook.md), in about 30-40 minutes (a light mid-week check runs on the other weekdays):
 
-1. **Collect.** Browser snippets read public careers APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workday). Job-alert emails supply extra job IDs (read-only). Job-board connectors add a third source.
+1. **Collect.** Browser snippets read public careers APIs (Greenhouse, Ashby, Lever, SmartRecruiters, Workday). LinkedIn job-alert emails supply extra job IDs (read-only; the agent never searches or signs in to LinkedIn). Job-board connectors (Dice, ZipRecruiter) add a third source.
 2. **Normalize and filter (code).** Title filter, US-location test, dedupe across sources, years-of-experience and pay parsing, posting age, repost detection.
-3. **Score and tier (code).** A deterministic `fit()` score plus rules for Tier 0 ("Best Match": fresh, US, years fit, pay above the configured floor, confident parse).
+3. **Score and tier (code).** A deterministic `fit()` score plus rules for Tier 0 ("Best Match": fresh, US, years fit, pay above the configured floor, confident parse). Tiers 1-3 are big-tech roles, roles 3 days old or less, and roles 7 days old or less.
 4. **Grade (LLM).** The agent reads the required section of each Tier 0-3 role against the candidate profile and gives an A-D grade with a one-line reason. Hard requirements in an absent domain are knockouts.
 5. **Verify blind (code + LLM).** The top rows are re-read from the live posting without showing the first-pass values. Mismatches are reconciled field by field; ambiguous postings get a full read by the agent.
 6. **Deliver (code).** A spreadsheet (ranked tabs, Coverage, Verification, Notes) and an email digest. Integrity asserts must pass before anything is written.
@@ -106,9 +106,9 @@ The first approved fix, **F1 (2026-11-30)**: the parser read "Product management
 |---|---|
 | Companies covered | about 350 |
 | Roles per run (after filters) | 470-690 |
-| Run time | 30-50 minutes |
+| Run time | 30-40 minutes (up to ~50 when a fix is drafted) |
 | Parser fixtures | 100+ (`selftest.py`), plus learned fixtures from real mistakes |
-| Regression replay | about 2,280 real past titles and locations (a 600-entry public sample ships here) |
+| Regression replay | about 2,280 real past titles and locations (1,455 titles + 825 locations; a 600-entry sample ships here) |
 | Runbook size | 411 lines cut to about 80 (about 70% fewer instruction tokens per run) |
 
 **The Nov 30 audit.** Comparing 9 past spreadsheets and testing the code on made-up inputs found and fixed 10+ gaps, each now guarded by a test:
@@ -128,7 +128,7 @@ Details: [docs/lessons-learned.md](docs/lessons-learned.md).
 | [002](docs/decisions/002-largest-required-years.md) | The largest required years statement governs | Some "stretch" roles are labeled conservatively |
 | [003](docs/decisions/003-blind-verification.md) | Blind re-read of top rows from the live posting | About 6 minutes per run |
 | [004](docs/decisions/004-human-approved-self-repair.md) | Self-repair only with human approval | Fixes wait for a reply |
-| [005](docs/decisions/005-email-alert-ids-only.md) | Alert emails supply job IDs only; never search a social network | Less coverage from that source |
+| [005](docs/decisions/005-email-alert-ids-only.md) | Alert emails supply job IDs only; never search LinkedIn | Less coverage from that source |
 | [006](docs/decisions/006-retire-unverifiable-sources.md) | Retire sources that can't be verified | Fewer rows, all checkable |
 | [007](docs/decisions/007-token-budget.md) | Token budget: short runbook, monthly discovery, 2 fixes per run | Discovery is slower |
 
