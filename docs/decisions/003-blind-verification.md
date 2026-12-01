@@ -1,6 +1,6 @@
 # ADR 003: Blind verification of top rows
 
-**Status:** Accepted
+**Status:** Accepted (2026-09-29)
 
 ## Context
 The rows a reader acts on are the top tiers. A parser error, a stale cached description, or a closed posting in those rows does the most damage. Re-checking with the first-pass values visible invites confirmation bias, in code and in the model.

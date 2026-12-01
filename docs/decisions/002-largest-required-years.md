@@ -10,4 +10,4 @@ The governing minimum is the largest *required* statement about product, total, 
 
 ## Consequences
 - Conservative labels: a few genuine stretch roles look harder than they are.
-- The rule is encoded in `lib.years()` with 100+ fixtures, and the agent applies the same rule on full reads.
+- The rule is encoded in `lib.years()` and covered by the years fixtures in `selftest.py` (100+ parser fixtures in total), and the agent applies the same rule on full reads.

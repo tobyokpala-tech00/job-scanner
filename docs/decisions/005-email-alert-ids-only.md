@@ -1,4 +1,4 @@
-# ADR 005: Email alerts supply job IDs only; never search the network site
+# ADR 005: Email alerts supply job IDs only; never search LinkedIn
 
 **Status:** Accepted (2026-11-19)
 

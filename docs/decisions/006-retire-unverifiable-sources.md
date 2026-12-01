@@ -1,6 +1,6 @@
 # ADR 006: Retire sources that can't be verified
 
-**Status:** Accepted (2026-10-23, 2026-11-30)
+**Status:** Accepted 2026-10-23; amended 2026-11-30
 
 ## Context
 Some sources produced rows that could not be opened and re-read: certain alert emails linked to pages that could not be fetched, and one aggregator was blocked by a bot check on every run for three weeks. Their rows took time to copy by hand and could never pass verification.
