@@ -1,0 +1,23 @@
+# run output
+work/
+out/
+gen/
+*.xlsx
+__pycache__/
+*.pyc
+
+# personal config and state (use examples/*.example.json as templates)
+config/
+fixes/
+scanner_companies.json
+workday_tenants.json
+resume_profile.json
+comp_overrides.json
+coverage_static.json
+applied_jobs.json
+seen_*.json
+run_log.json
+minyrs_cache*.json
+fresh_state.json
+alert_ids.tsv
+applied.tsv
