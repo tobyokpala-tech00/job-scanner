@@ -83,16 +83,16 @@ sequenceDiagram
     participant Human
     Run->>Code: final writes issues.json<br/>(parser vs full-read disagreements, reported mistakes)
     Code->>AI: fixable issue
-    AI->>AI: copy the code; add the real sentence<br/>as a test (must FAIL first)
+    AI->>AI: copy the code, add the real sentence<br/>as a test (must FAIL first)
     AI->>AI: smallest change that passes
     AI->>Code: propose
-    Code->>Code: all tests + replay over real past<br/>titles and locations; refuse on any failure
+    Code->>Code: all tests + replay over real past<br/>titles and locations, refuse on any failure
     Code->>Human: notification: F1, summary, what changes
     Human->>Code: "approve F1" or "reject F1"
     alt approve
         Code->>Code: apply, re-run every test,<br/>roll back automatically on failure
     else reject
-        Code->>Code: remember; never proposed again
+        Code->>Code: remember, never proposed again
     end
 ```
 
