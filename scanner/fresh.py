@@ -2,15 +2,15 @@
 It reuses the browser snippets and `pipeline.py stage1`, but NEVER runs `pipeline.py final` and never writes the full
 scan's state files (seen_jobs, seen_titles, google_ranks, minyrs_cache, run_log). Its only state is fresh_state.json.
 
-  python3 fresh.py candidates --js <JobSearch copy> --work <work>
+  python3 fresh.py candidates --js <config_dir> --work <work>
       -> <work>/fresh_candidates.json: stage1 Tier 0 (Best Match) rows that no full scan has shown yet
          (url not in seen_jobs.json) and no earlier fresh check has notified (fresh_state.json).
-  python3 fresh.py finish --js <JobSearch copy> --work <work> --out <out>
+  python3 fresh.py finish --js <config_dir> --work <work> --out <out>
       reads <work>/fresh_checked.json written by Claude after reading each candidate's live posting:
         {url: {"open": true|false, "min_yrs": n|null, "comp_top": n|null, "us": true|false,
                "grade": "A"-"D", "reason": "...", "knockout": false, "evidence": "short quote"}}
       -> <work>/fresh_result.json, <work>/fresh_push.txt (notification text, or empty when nothing passed)
-         and <out>/fresh_state.json (commit it back to JobSearch).
+         and <out>/fresh_state.json (save it back to config_dir).
 Best Match test re-applied on the LIVE read: open, US, no knockout, grade A-C, min_yrs <= 4 or unstated, comp_top >= COMP_FLOOR.
 """
 import sys, os, json, argparse, datetime

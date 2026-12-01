@@ -20,9 +20,9 @@ Y = [
  ('Y15', "Qualifications 5+ years designing and delivering products in a Product Management role, with a track record of results.", 5),
  ('Y16', "PayPal has been revolutionizing commerce globally for more than 25 years. Creating innovative experiences. 3+ years relevant experience and a Bachelor's degree", 3),
  ('Y14', "rd networks.What You'll Bring5+ years of experience in product management, with a focus on payments", 5),
- # added 2026-10-30 from the Apple AiDP verification miss ('Preferred Qualifications' read as a required heading)
+ # added 2026-10-30 from a big-tech verification miss ('Preferred Qualifications' read as a required heading)
  ('Y17', "Minimum Qualifications\n2+ years working on platform, infrastructure, developer tools, or enterprise systems products\nPreferred Qualifications\n3+ years of product management experience", 2),
- # added 2026-11-15 from the 2026-11-15 run (Lone Wolf 'typically 7+ years across'; Amazon basic-qual line followed by a PREFERRED heading)
+ # added 2026-11-15 from the 2026-11-15 run (a fintech posting: 'typically 7+ years across'; Amazon basic-qual line followed by a PREFERRED heading)
  ('Y19', "Requirements: Influence without authority. Experience: typically 7+ years across product, growth, or e-commerce roles, with direct ownership of revenue.", 7),
  ('Y20', "BASIC QUALIFICATIONS\n- Experience owning roadmap strategy\n- Bachelor's degree, or 3+ years of professional experience\nPREFERRED QUALIFICATIONS\n- Experience managing technical products", 3),
  ('Y21', "Required qualifications, skills, and capabilities 7 minimum years of product management experience, including platform programs.", 7),
@@ -60,9 +60,9 @@ for k, t, ca, exp in C:
     fails += (not ok); print(('PASS' if ok else 'FAIL'), k, 'expected hi', exp, 'got', got)
 
 # ---- added 2026-11-30 (v2.2): gaps found in the Nov 30 audit. Each line is a real miss or a guard against a side effect of its fix.
-Y2 = [('Y20', "Requirements: 4+ years of PM experience (6+ years preferred)", 4),
-      ('Y21', "Requirements: 3+ years of product management. 6+ years of experience in payments is a strong plus.", 3),
-      ('Y22', "Requirements: 3 years in product management, or 6 years in a related field", 3)]
+Y2 = [('Y23', "Requirements: 4+ years of PM experience (6+ years preferred)", 4),
+      ('Y24', "Requirements: 3+ years of product management. 6+ years of experience in payments is a strong plus.", 3),
+      ('Y25', "Requirements: 3 years in product management, or 6 years in a related field", 3)]
 for k, t, exp in Y2:
     r = lib.years(t); got = r['min_yrs'] if isinstance(exp, int) else r['label']
     ok = got == exp; fails += (not ok); print(('PASS' if ok else 'FAIL'), k, 'expected', exp, 'got', got, '|', r['label'])

@@ -1,14 +1,14 @@
-"""Job scan pipeline, v2.1 (2026-10-23). Runs in the cloud workspace on dumps collected from the browser.
+"""Job scan pipeline, v2.3 (2026-11-30). Runs in the cloud workspace on dumps collected from the browser.
 
-  python3 pipeline.py stage1 --js <JobSearch copy> --dumps <dir> --work <dir> [--today YYYY-MM-DD]
+  python3 pipeline.py stage1 --js <config_dir> --dumps <dir> --work <dir> [--today YYYY-MM-DD]
       normalize every dump -> filters -> years/comp (lib.py) -> fit() -> draft tiers.
       writes work/stage1.json, work/grade_queue.json, work/gen/verify_*.js (+ verify_plan.json)
   python3 pipeline.py verify --work <dir> --dumps <dir> [--round 2]
       blind re-parse of the live verify dumps, field-by-field reconcile, audit mismatch rule,
       writes work/verify_result.json, work/stepb.json and (if the audit triggers) round-2 verify snippets
-  python3 pipeline.py final --js <JobSearch copy> --work <dir> --out <dir>
+  python3 pipeline.py final --js <config_dir> --work <dir> --out <dir>
       applies grades.json + verification, re-tiers, integrity asserts, writes the xlsx, digest.html,
-      digest_subject.txt and updated state files into --out (copy those back to the JobSearch folder).
+      digest_subject.txt and updated state files into --out (copy those back to config_dir).
 """
 import sys, os, re, json, glob, random, argparse, datetime, collections, html
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -968,7 +968,7 @@ def write_xlsx(path, rows, cov, vlog, meta, nums, counts, vres, today, thr, appl
     caps = ', '.join(co for co, v in meta['source_stats'].items() if v.get('method') == 'workday' and v.get('cap'))
     ext = vres.get('extension') or {}
     notes = [
-        ('Run', f"{today.isoformat()}, runbook {VERSION} (saved pipeline in JobSearch/_code). Rows {nums['rows']}. Tiers: " + ', '.join(f'T{k}={v}' for k, v in nums['tiers'].items())),
+        ('Run', f"{today.isoformat()}, runbook {VERSION} (saved pipeline). Rows {nums['rows']}. Tiers: " + ', '.join(f'T{k}={v}' for k, v in nums['tiers'].items())),
         ('Posted column', '"Nd" = real posted date. "≤Nd" = provable upper bound (Google rank bracketing: the role appeared above an anchor from the previous run). "≤Nd (alert)" = alert email received N days ago (upper bound). "date unknown" = no date and no provable bound; kept out of fresh tiers (Tier 5).'),
         ('Greenhouse dates', 'first_published is used, never updated_at (updated_at bulk re-indexes and once produced 217 fake fresh roles).'),
         ('Workday', f'Posted 30+ Days Ago rows dropped per tenant: {wdn}. Paging capped at offsets 0-140 (160 results) for: {caps or "none"}. Exact posting dates come from each job\'s startDate.'),

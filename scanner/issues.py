@@ -6,12 +6,12 @@ data, (4) asks the user, and (5) only after "approve" copies the fix into the li
 permanent test in learned_fixtures.json, so the same mistake fails the pre-scan self-test if it ever comes back.
 
   python3 issues.py check   --code <candidate _code dir>            # run all tests + replay on a candidate fix
-  python3 issues.py propose --js <JobSearch> --code <dir> --issue <signature> --summary "..." [--out <dir>]
-  python3 issues.py status  --js <JobSearch>                        # plain-words list of open proposals
-  python3 issues.py approve <F#> --js <JobSearch>                   # the user said yes: apply now (tests must pass)
-  python3 issues.py reject  <F#> --js <JobSearch> [--why "..."]     # the user said no: never propose this again
-  python3 issues.py apply   --js <JobSearch>                        # apply anything approved but not yet applied
-  python3 issues.py report  --js <JobSearch> --url <job url> --what "said 5 years, JD says 6" [--expected 6]   # the user spotted a mistake
+  python3 issues.py propose --js <config_dir> --code <dir> --issue <signature> --summary "..." [--out <dir>]
+  python3 issues.py status  --js <config_dir>                        # plain-words list of open proposals
+  python3 issues.py approve <F#> --js <config_dir>                   # the user said yes: apply now (tests must pass)
+  python3 issues.py reject  <F#> --js <config_dir> [--why "..."]     # the user said no: never propose this again
+  python3 issues.py apply   --js <config_dir>                        # apply anything approved but not yet applied
+  python3 issues.py report  --js <config_dir> --url <job url> --what "said 5 years, JD says 6" [--expected 6]   # the user spotted a mistake
 
 collect_issues() is called by `pipeline.py final`; it is pure code (no AI cost on a clean run).
 """
@@ -141,7 +141,7 @@ def propose(js, code_dir, issue, summary, out=None):
                tests='all pass (' + ', '.join(c[t]['tail'][0] for t in ('selftest.py', 'test_pipeline.py')) + ')', replay=rtxt)
     jsave(os.path.join(dest, 'proposal.json'), dict(rec, check=c))
     P['fixes'].append(rec)
-    # in a cloud run the JobSearch copy is read-only staging: write pending.json next to the proposal (both get committed)
+    # in a cloud run the config copy is read-only staging: write pending.json next to the proposal (both get committed)
     jsave(os.path.join(out, 'pending.json'), P) if out else save_pending(js, P)
     if out:  # cost tracking: count fixes proposed in this run's log entry (W/out/run_log.json, written by pipeline final)
         rl = jload(os.path.join(os.path.dirname(os.path.abspath(out)), 'run_log.json'), None)
